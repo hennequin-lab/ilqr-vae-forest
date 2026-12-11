@@ -1,0 +1,10 @@
+# build caches
+.eg/cache/
+src/_build/
+src/*.log
+
+# hand-off notes between agent sessions
+.handoff.md
+
+# editor / OS noise
+.DS_Store
