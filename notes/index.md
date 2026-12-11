@@ -8,6 +8,20 @@ aliases = ["index", "forest map", "start here"]
 +++
 # Map of the iLQR-VAE forest
 
+> ### The paper
+>
+> **Marine Schimel, Ta-Chu Kao, Kristopher T. Jensen and Guillaume Hennequin.**
+> **[iLQR-VAE: control-based learning of input-driven dynamics with applications to
+> neural data](https://cbl.eng.cam.ac.uk/hennequin/publications/schimel-iclr-2022)**.
+> ICLR 2022 — **oral**.
+>
+> [OpenReview](https://openreview.net/forum?id=wRODLDHaAiW) ·
+> [lab page](https://cbl.eng.cam.ac.uk/hennequin/publications/schimel-iclr-2022)
+>
+> These notes are a reading of one implementation of that method:
+> [`murder/packages/ilqr-vae`](https://github.com/hennequin-lab/murder/tree/main/packages/ilqr-vae),
+> with [`dilqr`](https://github.com/hennequin-lab/dilqr-raven) as the solver beneath it.
+
 These notes are a working map of **control-based inference for input-driven
 dynamical systems** as it is actually implemented: the generative model, the bound,
 the encoder that turns inference into an optimal control problem, the Riccati
@@ -68,11 +82,21 @@ If you would rather be told in which order to read, take one of the
 
 ## Provenance
 
-The method and its experiments are Schimel, Kao, Jensen & Hennequin,
-[*iLQR-VAE: iLQR-based inference of input-driven dynamical systems*](https://openreview.net/forum?id=FnklcgJ9Jb),
-ICLR 2022. The LFADS recognition it is compared against is Pandarinath et al. (2018);
+The method, its experiments and its title are Schimel, Kao, Jensen & Hennequin,
+*[iLQR-VAE: control-based learning of input-driven dynamics with applications to
+neural data](https://cbl.eng.cam.ac.uk/hennequin/publications/schimel-iclr-2022)*,
+[ICLR 2022 (oral)](https://openreview.net/forum?id=wRODLDHaAiW). Three of its claims
+are load-bearing for these notes and are worth stating: that the recognition model is
+*naturally tied to the generative model*, which is why the encoder adds so few free
+parameters; that differentiating through the iLQR solve is what makes it trainable,
+which is the implicit derivative; and that an optimization-based encoder infers on
+heterogeneous trials of varying lengths, which an encoder RNN trained at a fixed
+length cannot.
+
+The other references are for pieces the implementation draws on rather than for the
+method: the amortized recognition it is compared against is Pandarinath et al. (2018);
 the minimal gated unit is Heck & Salem (2017); the path-derivative estimator is
-Roeder, Wu & Duvenaud (2017).
+Roeder, Wu & Duvenaud (2017); the KL warm-up is Bowman et al. (2016).
 
 The code the notes describe is `murder/packages/ilqr-vae` in the
 [`murder`](https://github.com/hennequin-lab/murder) monorepo, on the

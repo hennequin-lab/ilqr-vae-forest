@@ -1,5 +1,11 @@
 # iLQR-VAE — a forest of control-based inference
 
+> **Marine Schimel, Ta-Chu Kao, Kristopher T. Jensen and Guillaume Hennequin.**
+> **[iLQR-VAE: control-based learning of input-driven dynamics with applications to
+> neural data](https://cbl.eng.cam.ac.uk/hennequin/publications/schimel-iclr-2022)**.
+> ICLR 2022 — **oral**.
+> [OpenReview](https://openreview.net/forum?id=wRODLDHaAiW)
+
 An [EG](https://github.com/hennequin-lab/eg) vault of 58 densely inter-linked atomic
 notes on the maths and practice of
 [`ilqr-vae`](https://github.com/hennequin-lab/murder/tree/main/packages/ilqr-vae) in
@@ -71,7 +77,10 @@ to `main` `.github/workflows/pages.yml` deploys the committed `site/` directory.
 ## Provenance
 
 The method and its experiments are Schimel, Kao, Jensen & Hennequin,
-[*iLQR-VAE: iLQR-based inference of input-driven dynamical systems*](https://openreview.net/forum?id=FnklcgJ9Jb),
-ICLR 2022. The amortized recognition it is compared against is Pandarinath et al.
-(2018); the minimal gated unit is Heck & Salem (2017); the path-derivative estimator
-is Roeder, Wu & Duvenaud (2017).
+*[iLQR-VAE: control-based learning of input-driven dynamics with applications to
+neural data](https://cbl.eng.cam.ac.uk/hennequin/publications/schimel-iclr-2022)*,
+[ICLR 2022 (oral)](https://openreview.net/forum?id=wRODLDHaAiW). The other references
+are for pieces the implementation draws on: the amortized recognition it is compared
+against is Pandarinath et al. (2018); the minimal gated unit is Heck & Salem (2017);
+the path-derivative estimator is Roeder, Wu & Duvenaud (2017); the KL warm-up is
+Bowman et al. (2016).
